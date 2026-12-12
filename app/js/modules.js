@@ -68,7 +68,7 @@ export function historia(main, [id, pg]) {
 // ======================= 2. HORA DA PANDORA (timer) =======================
 // Relógio de parede (Date.now) com "decorrido acumulado": pausa exata, sobrevive a aba em segundo plano
 // e a celular bloqueado (recalcula ao voltar). Um único estado global: trocar de tela não zera o tempo.
-const T = { dur: 120, acc: 0, start: 0, run: false, fim: false, cena: 'gift', depois: null, avisos: {} };
+const T = { dur: 60, acc: 0, start: 0, run: false, fim: false, cena: 'gift', depois: null, avisos: {} };
 const left = () => Math.max(0, T.dur * 1000 - (T.acc + (T.run ? Date.now() - T.start : 0)));
 const fmt = ms => { const s = Math.ceil(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 let wake = null;
@@ -270,56 +270,94 @@ export function arvore(main) {
 }
 
 // ======================= 7. BRINCADEIRAS =======================
+// Sem pontos, tempo, ranking ou "errou". A Pandora acompanha com frases curtas e, no fim, comemora junto.
 const J = { jogo: 'memoria', nivel: null };
+const brilhos = n => Array.from({ length: n }, (_, i) => `<i class="bri" style="--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 7) % 100}%;--d:${(i * .43 % 2.6).toFixed(2)}s"></i>`).join('');
 export function brincar(main, [jogo]) {
   J.jogo = jogo || J.jogo; const nivel = J.nivel || getPrefs().nivel;
+  const JOGOS = [['memoria', 'Memória', 'pandora_pata'], ['pares', 'O que combina', 'presente'], ['cores', 'Enfeites e cores', 'estrela']];
   main.innerHTML = `<div class="cab">${back()}<h1 tabindex="-1">Brincadeiras</h1></div>
-    <div class="abas" role="tablist">${[['memoria', 'Memória'], ['pares', 'O que combina'], ['cores', 'Cores e formas']].map(([k, n]) => `<a class="chip" role="tab" aria-selected="${J.jogo === k}" href="#/brincar/${k}">${n}</a>`).join('')}</div>
+    <div class="abas jogos-abas" role="tablist">${JOGOS.map(([k, n, ic]) => `<a class="chip" role="tab" aria-selected="${J.jogo === k}" href="#/brincar/${k}">${icon(ic)}${n}</a>`).join('')}</div>
     <div class="chips" role="radiogroup" aria-label="Nível" style="margin-bottom:12px"><button class="chip" role="radio" aria-checked="${nivel === 'simples'}" data-nivel="simples">Mais simples</button><button class="chip" role="radio" aria-checked="${nivel === 'mais'}" data-nivel="mais">Com mais peças</button></div>
-    <div id="jogo"></div><p class="retorno" id="ret" aria-live="polite"></p>
+    <div class="jogo-palco jp-${J.jogo}">
+      <div class="neve-fundo" aria-hidden="true">${brilhos(14)}</div>
+      <div class="guia" aria-hidden="true"><div class="guia-pd">${pandora({ pose: 'bust', expr: 'happy', label: '' })}</div><p class="balao" id="balao"></p></div>
+      <div id="jogo"></div>
+    </div>
+    <p class="retorno sr" id="ret" aria-live="polite"></p>
     <div class="linha-btn"><button class="btn sec" id="rei">${icon('desfazer')}Começar de novo</button><a class="btn sec" href="#/inicio">Fazer outra coisa</a></div>`;
   $$('[data-nivel]', main).forEach(b => b.onclick = () => { J.nivel = b.dataset.nivel; brincar(main, [J.jogo]); });
   $('#rei', main).onclick = () => brincar(main, [J.jogo]);
-  const box = $('#jogo', main), ret = t => { $('#ret', main).textContent = t; };
+  const box = $('#jogo', main);
+  const ret = t => { $('#ret', main).textContent = t; const bl = $('#balao', main); bl.textContent = t; bl.classList.remove('novo'); void bl.offsetWidth; bl.classList.add('novo'); };
+  const festa = t => {
+    const palco = $('.jogo-palco', main);
+    palco.insertAdjacentHTML('beforeend', `<div class="festa" role="status"><div class="festa-luz" aria-hidden="true">${brilhos(22)}</div><div class="festa-pd" aria-hidden="true">${pandora({ pose: 'sit', expr: 'happy', label: '' })}</div><b>${esc(t)}</b><p>A Pandora adorou brincar com você.</p><div class="linha-btn" style="justify-content:center"><button class="btn" data-de-novo>${icon('desfazer')}Brincar de novo</button><a class="btn sec" href="#/brincar/${JOGOS[(JOGOS.findIndex(x => x[0] === J.jogo) + 1) % 3][0]}">Outra brincadeira</a></div></div>`);
+    $('[data-de-novo]', palco).onclick = () => brincar(main, [J.jogo]);
+    $('.festa .btn', palco).focus({ preventScroll: true });
+    ret(t);
+  };
   const nome = id => ({ arvore: 'árvore', presente: 'presente', estrela: 'estrela', meia: 'meia', sino: 'sino', cartinha: 'cartinha', bengala: 'bengala doce', laco: 'laço' }[id] || id);
   if (J.jogo === 'memoria') {
     const n = nivel === 'mais' ? 6 : 3; const deck = shuffle([...C.MEMORY_ITEMS.slice(0, n), ...C.MEMORY_ITEMS.slice(0, n)]);
     let abertas = [], pares = new Set(), trava = false;
-    box.innerHTML = `<div class="mem">${deck.map((id, i) => `<button data-m="${i}" aria-label="Carta ${i + 1}, virada para baixo"><span class="verso">${icon('pandora_pata')}</span></button>`).join('')}</div>`;
+    box.innerHTML = `<div class="mem mem-${deck.length}">${deck.map((id, i) => `<button class="mcard" data-m="${i}" aria-label="Carta ${i + 1}, virada para baixo"><span class="mc-in"><span class="mc-back">${icon('pandora_pata')}</span><span class="mc-front">${icon(id)}<span>${nome(id)}</span></span></span></button>`).join('')}</div>`;
+    ret('Vire duas cartas e procure as iguais.');
     box.onclick = e => {
       const b = e.target.closest('[data-m]'); if (!b || trava) return; const i = +b.dataset.m;
       if (pares.has(i) || abertas.includes(i)) return;
-      b.classList.add('aberta'); b.innerHTML = `${icon(deck[i])}<span>${nome(deck[i])}</span>`; b.setAttribute('aria-label', `Carta ${i + 1}: ${nome(deck[i])}`);
+      b.classList.add('aberta'); b.setAttribute('aria-label', `Carta ${i + 1}: ${nome(deck[i])}`);
       abertas.push(i);
       if (abertas.length === 2) {
         const [a, c] = abertas;
-        if (deck[a] === deck[c]) { pares.add(a); pares.add(c); $$(`[data-m="${a}"],[data-m="${c}"]`, box).forEach(x => x.classList.add('par')); abertas = []; ret(pares.size === deck.length ? 'Você achou todos os pares! Quer jogar de novo ou fazer outra coisa?' : `Achou o par: ${nome(deck[a])}.`); }
-        else { trava = true; ret('Esses são diferentes. Dá para tentar outras.'); setTimeout(() => { [a, c].forEach(k => { const x = $(`[data-m="${k}"]`, box); x.classList.remove('aberta'); x.innerHTML = `<span class="verso">${icon('pandora_pata')}</span>`; x.setAttribute('aria-label', `Carta ${k + 1}, virada para baixo`); }); abertas = []; trava = false; }, reducedMotion() ? 2200 : 1400); }
+        if (deck[a] === deck[c]) {
+          pares.add(a); pares.add(c); $$(`[data-m="${a}"],[data-m="${c}"]`, box).forEach(x => x.classList.add('par')); abertas = [];
+          if (pares.size === deck.length) setTimeout(() => festa('Você achou todos os pares!'), reducedMotion() ? 0 : 700);
+          else ret(`Achou o par: ${nome(deck[a])}!`);
+        } else {
+          trava = true; ret('São diferentes. Lembra onde estavam?');
+          setTimeout(() => { [a, c].forEach(k => { const x = $(`[data-m="${k}"]`, box); x.classList.remove('aberta'); x.setAttribute('aria-label', `Carta ${k + 1}, virada para baixo`); }); abertas = []; trava = false; }, reducedMotion() ? 2200 : 1500);
+        }
       }
     };
   } else if (J.jogo === 'pares') {
     const n = nivel === 'mais' ? 6 : 3; const pares = C.MATCH_PAIRS.slice(0, n);
     const esq = pares.map((p, i) => ({ i, id: p[0], n: p[1] })), dir = shuffle(pares.map((p, i) => ({ i, id: p[2], n: p[3] })));
-    let sel = null; const feitos = new Set();
-    const draw = () => { box.innerHTML = `<p class="sub">Toque numa figura da esquerda e depois na que combina com ela.</p><div class="assoc"><div class="col">${esq.map(x => `<button data-l="${x.i}" aria-pressed="${sel === x.i}" class="${feitos.has(x.i) ? 'feito' : ''}" ${feitos.has(x.i) ? 'disabled' : ''}>${icon(x.id)}${x.n}</button>`).join('')}</div><div class="col">${dir.map(x => `<button data-r="${x.i}" class="${feitos.has(x.i) ? 'feito' : ''}" ${feitos.has(x.i) ? 'disabled' : ''}>${icon(x.id)}${x.n}</button>`).join('')}</div></div>`; };
-    draw();
+    let sel = null; const feitos = [];
+    const draw = () => {
+      box.innerHTML = `<div class="varal" aria-label="Pares que você juntou">${pares.map((p, k) => { const f = feitos.includes(k); return `<div class="varal-item ${f ? 'on' : ''}">${f ? `${icon(p[0])}<span class="fita"></span>${icon(p[2])}` : `<span class="vazio">${icon('mais')}</span>`}</div>`; }).join('')}</div>
+      <div class="assoc"><div class="col">${esq.map(x => `<button data-l="${x.i}" aria-pressed="${sel === x.i}" class="${feitos.includes(x.i) ? 'feito' : ''}" ${feitos.includes(x.i) ? 'disabled' : ''}>${icon(x.id)}${x.n}</button>`).join('')}</div><div class="col">${dir.map(x => `<button data-r="${x.i}" class="${feitos.includes(x.i) ? 'feito' : ''}" ${feitos.includes(x.i) ? 'disabled' : ''}>${icon(x.id)}${x.n}</button>`).join('')}</div></div>`;
+    };
+    draw(); ret('Toque numa figura da esquerda e depois na que combina com ela.');
     box.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.l) { sel = +b.dataset.l; draw(); $(`[data-l="${sel}"]`, box).focus(); ret('Agora toque no que combina.'); return; }
-      if (b.dataset.r) { if (sel === null) { ret('Primeiro escolha uma figura da esquerda.'); return; } if (+b.dataset.r === sel) { feitos.add(sel); ret(feitos.size === n ? 'Todos combinados! Quer jogar de novo?' : `${pares[sel][1]} combina com ${pares[sel][3].toLowerCase()}.`); sel = null; draw(); } else ret('Esse combina com outra coisa. Quer tentar mais um?'); }
+      if (b.dataset.l) { sel = +b.dataset.l; draw(); $(`[data-l="${sel}"]`, box).focus(); ret(`${pares[sel][1]}… o que combina?`); return; }
+      if (b.dataset.r) {
+        if (sel === null) { ret('Primeiro escolha uma figura da esquerda.'); return; }
+        if (+b.dataset.r === sel) { feitos.push(sel); const k = sel; sel = null; draw(); if (feitos.length === n) setTimeout(() => festa('Você juntou todos os pares!'), reducedMotion() ? 0 : 600); else ret(`${pares[k][1]} combina com ${pares[k][3].toLowerCase()}!`); }
+        else ret('Hum, esse combina com outra coisa. Quer tentar outro?');
+      }
     };
   } else {
     const cores = C.COLORS.slice(0, nivel === 'mais' ? 4 : 2);
-    const formas = { 'círculo': '<circle cx="64" cy="64" r="44"/>', 'triângulo': '<path d="M64 16L112 108H16Z"/>', 'quadrado': '<rect x="22" y="22" width="84" height="84" rx="8"/>', 'estrela': '<path d="M64 12L78 44L112 47L86 70L94 104L64 86L34 104L42 70L16 47L50 44Z"/>' };
-    const forma = (c, w = '') => `<svg class="forma ${w}" viewBox="0 0 128 128" aria-hidden="true"><g fill="${c.hex}" stroke="#24413A" stroke-width="5">${formas[c.forma]}</g></svg>`;
-    let pecas = shuffle(cores.flatMap(c => [0, 1, 2].map(k => ({ c, k, id: c.id + k })))), dentro = {}, sel = null;
-    const draw = () => { box.innerHTML = `<p class="sub">Toque numa peça e depois no cesto da mesma cor e forma.</p><div class="pecas">${pecas.map(p => `<button class="peca" data-p="${p.id}" aria-pressed="${sel === p.id}" aria-label="${p.c.nome}, ${p.c.forma}">${forma(p.c)}</button>`).join('')}</div>
-      <div class="cestos">${cores.map(c => `<button class="cesto" data-c="${c.id}" style="border-color:${c.hex}">${forma(c)}${c.nome} · ${c.forma}<span class="dentro">${(dentro[c.id] || []).map(() => forma(c)).join('')}</span></button>`).join('')}</div>`; };
-    draw();
+    const formas = { 'círculo': '<circle cx="64" cy="70" r="44"/>', 'triângulo': '<path d="M64 24L112 112H16Z"/>', 'quadrado': '<rect x="22" y="28" width="84" height="84" rx="10"/>', 'estrela': '<path d="M64 18L78 50L112 53L86 76L94 110L64 92L34 110L42 76L16 53L50 50Z"/>' };
+    // peça = enfeite pendurado: gancho dourado + forma colorida + brilho
+    const forma = (c, w = '') => `<svg class="forma ${w}" viewBox="0 0 128 128" aria-hidden="true"><path d="M64 0V22" stroke="#C8A35D" stroke-width="4"/><rect x="56" y="14" width="16" height="12" rx="3" fill="#C8A35D"/><g fill="${c.hex}" stroke="#24413A" stroke-width="4">${formas[c.forma]}</g><ellipse cx="48" cy="58" rx="10" ry="6" fill="#fff" opacity=".45" transform="rotate(-30 48 58)"/></svg>`;
+    let pecas = shuffle(cores.flatMap(c => [0, 1, 2].map(k => ({ c, k, id: c.id + k })))), dentro = {}, sel = null, ultimo = null;
+    const draw = () => {
+      box.innerHTML = `<div class="pecas">${pecas.map(p => `<button class="peca" data-p="${p.id}" aria-pressed="${sel === p.id}" aria-label="Enfeite ${p.c.nome.toLowerCase()}, ${p.c.forma}">${forma(p.c)}</button>`).join('')}</div>
+      <div class="cestos">${cores.map(c => { const d = dentro[c.id] || []; return `<button class="cesto ${d.length === 3 ? 'cheio' : ''}" data-c="${c.id}" style="--cor:${c.hex}" aria-label="Galho ${c.nome.toLowerCase()}, ${c.forma}, ${d.length} de 3 enfeites"><span class="galho" aria-hidden="true">${[0, 1, 2].map(k => `<span class="gancho ${d[k] ? 'on' : ''} ${d[k] && d[k].id === ultimo ? 'novo' : ''}">${d[k] ? forma(c) : ''}</span>`).join('')}</span><span class="rotulo">${forma(c, 'mini')}${c.nome}</span></button>`; }).join('')}</div>`;
+    };
+    draw(); ret('Escolha um enfeite e pendure no galho da mesma cor.');
     box.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.p) { sel = b.dataset.p; draw(); $(`[data-p="${sel}"]`, box).focus(); return; }
-      if (b.dataset.c) { if (!sel) { ret('Primeiro escolha uma peça.'); return; } const p = pecas.find(x => x.id === sel); if (p.c.id === b.dataset.c) { (dentro[p.c.id] ||= []).push(p); pecas = pecas.filter(x => x !== p); sel = null; draw(); ret(pecas.length ? `Guardou no cesto ${p.c.nome.toLowerCase()}.` : 'Tudo guardado! Quer brincar de novo?'); } else ret(`Essa peça é ${p.c.nome.toLowerCase()}. Procure o cesto ${p.c.nome.toLowerCase()}.`); }
+      if (b.dataset.p) { sel = b.dataset.p; draw(); $(`[data-p="${sel}"]`, box).focus(); const p = pecas.find(x => x.id === sel); ret(`Enfeite ${p.c.nome.toLowerCase()}. Onde ele fica?`); return; }
+      if (b.dataset.c) {
+        if (!sel) { ret('Primeiro escolha um enfeite.'); return; }
+        const p = pecas.find(x => x.id === sel);
+        if (p.c.id === b.dataset.c) { (dentro[p.c.id] ||= []).push(p); pecas = pecas.filter(x => x !== p); sel = null; ultimo = p.id; draw(); if (!pecas.length) setTimeout(() => festa('Todos os enfeites pendurados!'), reducedMotion() ? 0 : 600); else ret(`Pendurou no galho ${p.c.nome.toLowerCase()}!`); }
+        else ret(`Esse enfeite é ${p.c.nome.toLowerCase()}. Procure o galho ${p.c.nome.toLowerCase()}.`);
+      }
     };
   }
 }

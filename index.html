@@ -180,14 +180,14 @@ fbq('init','2313252699427731');fbq('track','PageView');
 <section class="demo" id="demo" aria-labelledby="t-demo">
   <div class="wrap grid">
     <div>
-      <div class="palco" id="demo-palco"><span class="num" id="demo-num" aria-hidden="true">00:20</span></div>
+      <div class="palco" id="demo-palco"><span class="num" id="demo-num" aria-hidden="true">01:00</span></div>
       <div class="barra" role="progressbar" aria-label="Tempo da demonstração" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="demo-barra"><i id="demo-enche"></i></div>
       <div class="ctrl"><button id="demo-play">Começar demonstração</button><button data-cena="gift" aria-pressed="true">Presente</button><button data-cena="tree" aria-pressed="false">Árvore</button><button data-cena="walk" aria-pressed="false">Passeio</button></div>
     </div>
     <div>
       <span class="eyebrow">Experimente aqui</span>
       <h2 id="t-demo">"Quanto tempo falta?" A Pandora mostra.</h2>
-      <p>A Hora da Pandora transforma a espera em algo que dá para ver: o presente se abre aos poucos, a árvore ganha enfeites ou a Pandora caminha até a estrela. Essa é a mesma cena do aplicativo, numa demonstração de 20 segundos.</p>
+      <p>A Hora da Pandora transforma a espera em algo que dá para ver: o presente se abre aos poucos, a árvore ganha enfeites ou a Pandora caminha até a estrela. Essa é a mesma cena do aplicativo, numa demonstração de 1 minuto: a cada pedaço do tempo acontece uma surpresa, e no fim a cena se ilumina.</p>
       <ul><li>De 10 segundos a 10 minutos, com ou sem números.</li><li>Pausar, continuar e parar a qualquer momento.</li><li>Sem alarme no final e com opção de cena parada.</li><li>O tempo continua certo mesmo se o celular bloquear.</li></ul>
     </div>
   </div>
@@ -328,12 +328,12 @@ import { timerScene, updateTimerScene } from './js/scenes.js';
 document.getElementById('logo-pd').innerHTML = pandora({ pose: 'bust', expr: 'happy', label: '' });
 const MODS = [['historia', 'Histórias', '6 histórias ilustradas, com escolhas sem certo ou errado.'], ['esperar', 'Hora da Pandora', 'Timer visual de 10 s a 10 min com 3 cenários.'], ['depois', 'Agora e depois', 'O que é agora, o que vem depois e "o plano mudou".'], ['ajuda', 'Quero dizer', '30 cartões em 6 grupos, com voz opcional.'], ['mesa', 'Minha rotina', '4 rotinas prontas para editar e imprimir.'], ['arvore', 'Minha árvore', 'Enfeitar com toque ou teclado, sem arrastar.'], ['brincar', 'Brincadeiras', 'Memória, o que combina e cores e formas.'], ['lua', 'Cantinho tranquilo', 'Lugar calmo, com sons suaves só se quiser.'], ['cartinha', 'Minha cartinha', 'Escolher desejos e palavras e imprimir.'], ['familia', 'Espaço da família', 'Guia da ceia, ajustes e kit para imprimir.']];
 document.getElementById('mods-grid').innerHTML = MODS.map(([ic, t, d]) => `<div class="mod">${icon(ic)}<div><b>${t}</b><span>${d}</span></div></div>`).join('');
-// demonstração real do timer (20 s)
-const palco = document.getElementById('demo-palco'); let cena = 'gift', dur = 20000, acc = 0, start = 0, run = false;
+// demonstração real do timer (60 s)
+const palco = document.getElementById('demo-palco'); let cena = 'gift', dur = 60000, acc = 0, start = 0, run = false;
 const put = () => { palco.querySelector('svg')?.remove(); palco.insertAdjacentHTML('afterbegin', timerScene(cena)); draw(); };
 const left = () => Math.max(0, dur - (acc + (run ? Date.now() - start : 0)));
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw() { const ms = left(), f = 1 - ms / dur; if (run && ms <= 0) { run = false; acc = dur; btn.textContent = 'Ver de novo'; } updateTimerScene(palco.querySelector('svg'), reduz ? Math.floor(f * 10) / 10 : f); document.getElementById('demo-num').textContent = '00:' + String(Math.ceil(ms / 1000)).padStart(2, '0'); document.getElementById('demo-enche').style.width = f * 100 + '%'; document.getElementById('demo-barra').setAttribute('aria-valuenow', Math.round(f * 100)); }
+function draw() { const ms = left(), f = 1 - ms / dur; if (run && ms <= 0) { run = false; acc = dur; btn.textContent = 'Ver de novo'; } updateTimerScene(palco.querySelector('svg'), reduz ? Math.floor(f * 10) / 10 : f); const sg = Math.ceil(ms / 1000); document.getElementById('demo-num').textContent = String(Math.floor(sg / 60)).padStart(2, '0') + ':' + String(sg % 60).padStart(2, '0'); document.getElementById('demo-enche').style.width = f * 100 + '%'; document.getElementById('demo-barra').setAttribute('aria-valuenow', Math.round(f * 100)); }
 const btn = document.getElementById('demo-play');
 btn.onclick = () => { if (run) { acc += Date.now() - start; run = false; btn.textContent = 'Continuar'; } else { if (left() <= 0) acc = 0; start = Date.now(); run = true; btn.textContent = 'Pausar'; } };
 document.querySelectorAll('[data-cena]').forEach(b => b.onclick = () => { cena = b.dataset.cena; document.querySelectorAll('[data-cena]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); put(); });

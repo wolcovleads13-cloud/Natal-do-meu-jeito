@@ -193,32 +193,71 @@ export function quietScene(kind, expr = 'sleepy') {
   return `<svg class="scene" viewBox="0 0 ${W} ${H}" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${quietBg(p, kind)}${pd(300, 200, 200, { expr })}<rect width="${W}" height="${H}" fill="url(#${p}vig)"/></svg>`;
 }
 
+// Brilho de 4 pontas (cintila devagar; sem som, sem piscar rápido).
+const spark = (x, y, r, d = 0, fill = '#FFF4C8') => `<path class="tm-tw" style="animation-delay:${d}s" transform="translate(${x} ${y})" d="M0 ${-r}Q${r * .18} ${-r * .18} ${r} 0Q${r * .18} ${r * .18} 0 ${r}Q${-r * .18} ${r * .18} ${-r} 0Q${-r * .18} ${-r * .18} 0 ${-r}Z" fill="${fill}"/>`;
+// Raios suaves para o fim (gira bem devagar).
+const rays = (x, y, r, color = '#FFE7A8') => `<g transform="translate(${x} ${y})"><g class="tm-raios">${Array.from({ length: 12 }, (_, i) => `<path d="M0 0L${(r * Math.cos((i * 30 - 4) * Math.PI / 180)).toFixed(1)} ${(r * Math.sin((i * 30 - 4) * Math.PI / 180)).toFixed(1)}L${(r * Math.cos((i * 30 + 4) * Math.PI / 180)).toFixed(1)} ${(r * Math.sin((i * 30 + 4) * Math.PI / 180)).toFixed(1)}Z" fill="${color}" opacity=".35"/>`).join('')}</g></g>`;
+// Animações ambiente: só movimento lento e contínuo. Desligam com "reduzir movimento" do sistema ou do app.
+const TM_CSS = `<style>
+.tm-tw{animation:tmtw 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tmtw{0%,100%{opacity:.25}50%{opacity:1}}
+.tm-resp{animation:tmresp 3.4s ease-in-out infinite}
+@keyframes tmresp{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.tm-neve circle{animation:tmneve linear infinite}
+@keyframes tmneve{from{transform:translateY(-40px)}to{transform:translateY(540px)}}
+.tm-raios{animation:tmgira 40s linear infinite}
+@keyframes tmgira{to{transform:rotate(360deg)}}
+.tm-at{opacity:0;transition:opacity .9s ease}
+.tm-at.on{opacity:1}
+.tm-luz{transition:fill .9s ease}
+@media (prefers-reduced-motion: reduce){.tm-tw,.tm-resp,.tm-neve circle,.tm-raios{animation:none!important}.tm-at{transition:none}}
+</style>`;
+const neve = n => `<g class="tm-neve" fill="#fff" opacity=".8">${Array.from({ length: n }, (_, i) => `<circle cx="${(i * 67 + 23) % 800}" cy="0" r="${1.6 + (i % 3)}" style="animation-duration:${9 + (i % 5) * 2.2}s;animation-delay:-${(i * 1.7) % 11}s"/>`).join('')}</g>`;
+
 // ---------- Timer: 3 cenários com progresso contínuo f ∈ [0,1] ----------
 // Estrutura estável: os elementos têm ids fixos e update() só muda atributos (sem recriar DOM a cada segundo).
+// A cada quarto do tempo acontece uma pequena surpresa visual (data-at), e no fim a cena "chega" com brilho.
 export function timerScene(kind) {
   const p = `t${++sid}_`;
   let body = '';
   if (kind === 'gift') {
     body = room(p, { garland: true }) + `
+    <g class="tm-at" data-at=".999">${rays(400, 250, 330)}</g>
     <clipPath id="${p}box"><rect x="0" y="0" width="800" height="318"/></clipPath>
-    <g clip-path="url(#${p}box)"><g id="tm-pd" transform="translate(0 0)">${pd(290, 60, 220, { expr: 'happy', pose: 'peek' })}</g></g>
+    <g clip-path="url(#${p}box)"><g id="tm-pd" transform="translate(0 0)"><g class="tm-resp">${pd(290, 60, 220, { expr: 'happy', pose: 'peek' })}</g></g></g>
     <g transform="translate(400 420)"><rect x="-150" y="-120" width="300" height="160" rx="12" fill="#C24B45"/><rect x="-150" y="-120" width="300" height="160" rx="12" fill="url(#${p}glow)" opacity=".25"/><rect x="-18" y="-120" width="36" height="160" fill="#F4DE9C"/></g>
-    <g id="tm-lid"><g transform="translate(400 300)"><rect x="-166" y="-6" width="332" height="40" rx="10" fill="#D9776E"/><rect x="-18" y="-6" width="36" height="40" fill="#F4DE9C"/><path d="M0 -6C-70 -6 -66 -64 -32 -50Q-4 -36 0 -6M0 -6C70 -6 66 -64 32 -50Q4 -36 0 -6" fill="#F4DE9C" stroke="#C8A35D" stroke-width="4"/></g></g>`;
+    <g class="tm-at" data-at=".25">${spark(250, 270, 14, 0)}${spark(560, 250, 10, 1.1)}</g>
+    <g class="tm-at" data-at=".5">${spark(300, 200, 12, .6)}${spark(520, 180, 16, 1.8)}${spark(420, 150, 9, 2.3)}</g>
+    <g class="tm-at" data-at=".75">${spark(210, 150, 11, .3)}${spark(600, 140, 13, 1.4)}${spark(360, 110, 10, 2)}${spark(470, 90, 12, .9)}</g>
+    <g id="tm-lid"><g transform="translate(400 300)"><rect x="-166" y="-6" width="332" height="40" rx="10" fill="#D9776E"/><rect x="-18" y="-6" width="36" height="40" fill="#F4DE9C"/><path d="M0 -6C-70 -6 -66 -64 -32 -50Q-4 -36 0 -6M0 -6C70 -6 66 -64 32 -50Q4 -36 0 -6" fill="#F4DE9C" stroke="#C8A35D" stroke-width="4"/></g></g>
+    <g class="tm-at" data-at=".999">${spark(170, 90, 18, 0)}${spark(640, 80, 20, .8)}${spark(120, 250, 12, 1.6)}${spark(690, 230, 14, 2.2)}${spark(400, 40, 16, 1.2)}</g>`;
   } else if (kind === 'tree') {
-    const spots = [[0, -150, 'estrela', 56], [-40, -82, 'bola_vermelha', 34], [36, -72, 'bola_azul', 34], [-62, -12, 'sino', 34], [10, -32, 'bola_dourada', 34], [56, 8, 'laco', 34], [-30, 40, 'bola_azul', 34], [30, 50, 'bola_vermelha', 34], [-74, 62, 'estrela', 34], [72, 64, 'coracao', 34], [0, 70, 'floco', 30], [-10, -112, 'coracao', 28]];
-    body = room(p) + `<g transform="translate(470 300) scale(1.1)">${tree(0, 0, 1, 'empty')}
-      ${spots.map(([a, b, n, s], i) => `<g class="tm-orn" data-i="${i}" opacity="0">${ic(n, a - s / 2, b - s / 2, s)}</g>`).join('')}</g>` + pd(110, 250, 150, { expr: 'happy' });
+    // a estrela do topo é a última a aparecer: é a "chegada"
+    const spots = [[-40, -82, 'bola_vermelha', 34], [36, -72, 'bola_azul', 34], [-62, -12, 'sino', 34], [10, -32, 'bola_dourada', 34], [56, 8, 'laco', 34], [-30, 40, 'bola_azul', 34], [30, 50, 'bola_vermelha', 34], [-74, 62, 'estrela', 34], [72, 64, 'coracao', 34], [0, 70, 'floco', 30], [-10, -112, 'coracao', 28], [0, -150, 'estrela', 56]];
+    const luzes = [[-20, -120], [18, -104], [-38, -60], [44, -40], [-50, 10], [0, 0], [48, 30], [-60, 80], [20, 86], [64, 92], [-14, 40], [-80, 30]];
+    const cores = ['#FFD86B', '#FF9C8A', '#9FD3FF', '#C7F0B0'];
+    body = room(p) + `<g transform="translate(470 300) scale(1.1)">
+      <g class="tm-at" data-at=".999">${rays(0, -150, 210)}</g>
+      ${tree(0, 0, 1, 'empty')}
+      <g class="tm-at" data-at=".5">${luzes.map(([a, b], i) => `<circle class="tm-tw" style="animation-delay:${(i * .37).toFixed(2)}s" cx="${a}" cy="${b}" r="5" fill="${cores[i % 4]}"/>`).join('')}</g>
+      ${spots.map(([a, b, n, s], i) => `<g class="tm-orn" data-i="${i}" opacity="0">${ic(n, a - s / 2, b - s / 2, s)}</g>`).join('')}
+      <g class="tm-at" data-at=".999">${spark(-120, -140, 14, 0)}${spark(120, -170, 16, .9)}${spark(-140, 20, 10, 1.7)}${spark(140, 40, 12, 2.4)}</g></g>
+      <g class="tm-resp">${pd(110, 250, 150, { expr: 'happy' })}</g>`;
   } else {
+    const ceu = [[60, 60], [150, 120], [260, 50], [380, 100], [470, 40], [560, 150], [90, 200], [320, 170], [210, 30], [520, 90], [420, 190], [30, 130], [600, 40], [180, 180], [340, 30], [480, 140]];
     body = `<defs><linearGradient id="${p}sky" x2="0" y2="1"><stop offset="0" stop-color="#1F3550"/><stop offset="1" stop-color="#5D7FA0"/></linearGradient><radialGradient id="${p}vig" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient><radialGradient id="${p}glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs>
       <rect width="${W}" height="${H}" fill="url(#${p}sky)"/>
-      <g fill="#fff">${[[60, 60], [150, 120], [260, 50], [380, 100], [470, 40], [560, 150], [90, 200], [320, 170]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2"/>`).join('')}</g>
+      <g fill="#fff">${ceu.map(([x, y], i) => `<g class="tm-at" data-at="${(i / ceu.length).toFixed(3)}"><circle class="tm-tw" style="animation-delay:${(i * .41 % 2.8).toFixed(2)}s" cx="${x}" cy="${y}" r="${i % 4 ? 2.2 : 3.2}"/></g>`).join('')}</g>
+      <g class="tm-at" data-at=".999">${rays(690, 110, 260)}</g>
       <circle id="tm-star-glow" cx="690" cy="110" r="90" fill="url(#${p}glow)" opacity=".4"/>${ic('estrela', 650, 70, 80)}
+      ${neve(22)}
       <path d="M0 380Q200 330 420 370Q600 320 800 300V500H0Z" fill="#2D4A3E"/><path d="M0 420Q240 390 460 420Q640 400 800 380V500H0Z" fill="#233C32"/>
       <path id="tm-path" d="M60 430Q300 400 460 400Q600 390 700 330" fill="none" stroke="#F4DE9C" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" opacity=".7"/>
-      ${[160, 300, 440, 580].map((x, i) => `<g transform="translate(${x} ${[385, 372, 360, 335][i]})"><path d="M0 -40L-22 0H22Z" fill="#3E7D5F"/><circle cx="0" cy="-20" r="4" fill="#E9C46A"/></g>`).join('')}
-      <g id="tm-walker" transform="translate(60 430)"><g transform="translate(-55 -140)">${pd(0, 0, 110, { expr: 'happy' })}</g></g>`;
+      ${[160, 300, 440, 580].map((x, i) => `<g transform="translate(${x} ${[385, 372, 360, 335][i]})"><circle class="tm-at" data-at="${((i + 1) / 5).toFixed(2)}" cx="0" cy="-20" r="22" fill="url(#${p}glow)"/><path d="M0 -40L-22 0H22Z" fill="#3E7D5F"/><circle class="tm-luz" data-luz="${((i + 1) / 5).toFixed(2)}" cx="0" cy="-20" r="4.5" fill="#6B7F72"/></g>`).join('')}
+      <g id="tm-walker" transform="translate(60 430)"><g transform="translate(-55 -140)"><g class="tm-resp">${pd(0, 0, 110, { expr: 'happy' })}</g></g></g>
+      <g class="tm-at" data-at=".999">${spark(610, 60, 16, 0)}${spark(760, 70, 14, .8)}${spark(740, 190, 12, 1.6)}${spark(620, 180, 10, 2.2)}</g>`;
   }
-  return `<svg class="scene timer-scene" viewBox="0 0 ${W} ${H}" aria-hidden="true" preserveAspectRatio="xMidYMid meet" data-kind="${kind}">${body}<rect width="${W}" height="${H}" fill="url(#${p}vig)" pointer-events="none"/></svg>`;
+  return `<svg class="scene timer-scene" viewBox="0 0 ${W} ${H}" aria-hidden="true" preserveAspectRatio="xMidYMid meet" data-kind="${kind}">${TM_CSS}${body}<rect width="${W}" height="${H}" fill="url(#${p}vig)" pointer-events="none"/></svg>`;
 }
 
 // Atualiza a cena para a fração f (0 = início, 1 = fim). Determinístico: mesma f → mesma imagem.
@@ -226,6 +265,8 @@ export function updateTimerScene(svg, f) {
   if (!svg) return;
   f = Math.max(0, Math.min(1, f));
   const kind = svg.dataset.kind;
+  svg.querySelectorAll('[data-at]').forEach(el => el.classList.toggle('on', f >= +el.dataset.at));
+  svg.querySelectorAll('[data-luz]').forEach(el => el.setAttribute('fill', f >= +el.dataset.luz ? '#FFD86B' : '#6B7F72'));
   if (kind === 'gift') {
     const lid = svg.querySelector('#tm-lid'), dog = svg.querySelector('#tm-pd');
     const lf = Math.min(1, f / .8);
