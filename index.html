@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mundo Conecta · Natal do Meu Jeito</title>
+<meta name="claude:search" content="Página de vendas do Mundo Conecta Natal do Meu Jeito, um aplicativo familiar de Natal com a husky Pandora. Mostra demonstração do timer visual, os dez módulos, materiais para imprimir, privacidade, oferta e perguntas frequentes.">
+<meta name="description" content="Para a criança que pergunta “quanto falta?” o tempo todo e se desorganiza quando o plano muda. Timer visual, cartões, rotinas e histórias com a Pandora. Pagamento único de R$ 29,90.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Natal do Meu Jeito · um Natal mais previsível para o seu filho">
+<meta property="og:description" content="Timer visual, cartões para pedir, rotinas e histórias com a Pandora. Para a família viver a ceia, as visitas e os presentes com mais calma. Pagamento único de R$ 29,90.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1E3A2C">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="img/icon-192.png">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Fraunces'; src: url('fonts/fraunces.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('fonts/nunito.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; }
+:root { --verde: #315D49; --verde-esc: #1E3A2C; --vermelho: #A83F3F; --creme: #F8F1E3; --creme2: #FFFBF3; --dourado: #C8A35D; --azul: #1E5F93; --tinta: #1F2E2A; --tinta2: #4A5A55; --linha: #E5DCC8; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+body { margin: 0; font: 18px/1.6 'Nunito', system-ui, sans-serif; color: var(--tinta); background: var(--creme2); }
+h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--verde-esc); line-height: 1.1; margin: 0 0 .45em; letter-spacing: -.015em; font-weight: 700; }
+h1 { font-size: clamp(2.3rem, 6.4vw, 4.2rem); } h2 { font-size: clamp(1.8rem, 4.4vw, 2.8rem); } h3 { font-size: 1.3rem; }
+p { margin: 0 0 1em; } a { color: var(--azul); }
+:focus-visible { outline: 4px solid var(--azul); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+section { padding: 72px 0; }
+.eyebrow { font-weight: 900; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; color: var(--vermelho); margin-bottom: 10px; display: block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 14px 28px; border-radius: 18px; background: var(--vermelho); color: #fff; font-weight: 900; font-size: 1.08rem; text-decoration: none; box-shadow: 0 4px 0 #7d2c2c, 0 14px 30px rgba(168, 63, 63, .25); transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); } .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #7d2c2c; }
+.btn.sec { background: #fff; color: var(--verde-esc); box-shadow: 0 4px 0 var(--linha); border: 2px solid var(--linha); }
+.nota-cta { font-size: .9rem; color: var(--tinta2); margin-top: 10px; }
+.previa { background: #1E3A2C; color: #F6E7C4; font-size: .86rem; text-align: center; padding: 10px 16px; font-weight: 750; }
+.pend { color: #3A2C00; background: #FFF1B8; outline: 2px dashed #C8A35D; border-radius: 6px; padding: 0 4px; }
+header.top { display: flex; align-items: center; gap: 12px; padding: 14px 20px; max-width: 1120px; margin: 0 auto; }
+header.top .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--verde-esc); }
+header.top .logo span.ic { width: 48px; height: 48px; display: block; }
+header.top b { font-family: 'Fraunces', serif; font-size: 1.25rem; display: block; line-height: 1; } header.top small { color: var(--vermelho); font-weight: 900; font-size: .78rem; }
+header.top nav { margin-left: auto; display: flex; gap: 18px; } header.top nav a { color: var(--verde-esc); font-weight: 800; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 760px) { header.top nav { display: none; } }
+/* dores */
+.dores { background: #fff; }
+.dores .dgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+.dor { background: var(--creme2); border: 1px solid var(--linha); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+.dor b { font-family: 'Fraunces', serif; font-size: 1.35rem; color: var(--vermelho); }
+.dor p { color: var(--tinta2); margin: 0 0 8px; }
+.dor span { margin-top: auto; background: #EAF2EC; border-radius: 14px; padding: 12px 14px; font-size: .95rem; color: var(--verde-esc); }
+.dnota { margin-top: 22px; font-size: .92rem; color: var(--tinta2); max-width: 70ch; }
+@media (max-width: 860px) { .dores .dgrid { grid-template-columns: 1fr; } }
+/* hero */
+.hero { padding: 26px 0 70px; background: radial-gradient(90% 80% at 85% 10%, #FFF3D6 0%, #F7E2BC 50%, #F8F1E3 100%); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; align-items: center; }
+.hero p.lead { font-size: 1.24rem; color: #3d4a44; max-width: 34ch; }
+.hero .art { position: relative; min-height: 560px; }
+.hero h1 em { font-style: italic; color: var(--vermelho); }
+.hero .foto { position: absolute; right: 0; top: 0; width: 78%; border-radius: 34px; overflow: hidden; box-shadow: 0 40px 80px -20px rgba(60,40,10,.45); }
+.hero .foto img { display: block; width: 100%; height: auto; }
+.hero .phone { position: absolute; left: 0; bottom: -10px; width: 38%; z-index: 2; border-radius: 30px; background: #1E2724; padding: 7px; box-shadow: 0 30px 60px rgba(30,20,5,.4); transform: rotate(-4deg); }
+
+.hero .phone img { width: 100%; height: auto; display: block; border-radius: 24px; }
+.hero .pd { position: absolute; left: 0; bottom: -20px; width: 58%; filter: drop-shadow(0 20px 24px rgba(70, 45, 15, .28)); }
+.selos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.selos span { background: #fff; border: 1px solid var(--linha); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: .88rem; color: var(--verde-esc); }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .hero .art { min-height: 470px; max-width: 460px; margin: 10px auto 0; width: 100%; } .hero .phone { width: 36%; bottom: 0; } }
+/* demo */
+.video-real { background: var(--creme); }
+.video-real .wrap { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 40px; align-items: center; }
+.video-real .vframe { border-radius: 34px; padding: 10px; background: #1f2a26; box-shadow: 0 26px 50px rgba(0,0,0,.22); }
+.video-real video { display: block; width: 100%; height: auto; border-radius: 26px; background: #F6EFE2; }
+@media (max-width: 760px) { .video-real .wrap { grid-template-columns: 1fr; } .video-real .vframe { max-width: 320px; margin: 0 auto; } }
+.demo { background: var(--verde-esc); color: #EAF2EC; }
+.demo h2, .demo h3 { color: #fff; } .demo .eyebrow { color: #F4DE9C; }
+.demo .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; }
+.demo .palco { border-radius: 24px; overflow: hidden; background: #2a4a3a; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); position: relative; }
+.demo .palco svg { display: block; width: 100%; height: auto; aspect-ratio: 8/5; }
+.demo .num { position: absolute; top: 12px; right: 12px; background: rgba(255, 251, 243, .95); color: var(--verde-esc); font-weight: 950; font-size: 1.8rem; border-radius: 14px; padding: 2px 14px; font-variant-numeric: tabular-nums; }
+.demo .barra { height: 16px; border-radius: 99px; background: rgba(255, 255, 255, .18); margin: 14px 0; overflow: hidden; } .demo .barra i { display: block; height: 100%; width: 0; background: #F4DE9C; border-radius: 99px; }
+.demo .ctrl { display: flex; gap: 10px; flex-wrap: wrap; }
+.demo .ctrl button { min-height: 52px; padding: 10px 20px; border-radius: 14px; border: 2px solid rgba(255, 255, 255, .4); background: transparent; color: #fff; font: inherit; font-weight: 850; cursor: pointer; }
+.demo .ctrl button[aria-pressed="true"] { background: #F4DE9C; color: var(--verde-esc); border-color: #F4DE9C; }
+.demo ul { padding-left: 1.1em; } .demo li { margin-bottom: .4em; }
+@media (max-width: 860px) { .demo .grid { grid-template-columns: 1fr; } }
+/* duas ferramentas */
+.dupla .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.shot { background: #fff; border-radius: 26px; padding: 18px; box-shadow: 0 14px 34px rgba(60, 45, 20, .1); }
+.shot .ph { border-radius: 26px; background: #1E2724; padding: 7px; margin-bottom: 14px; } .shot .ph { overflow: hidden; } .shot .ph div { height: 0; padding-bottom: 150%; overflow: hidden; border-radius: 20px; position: relative; } .shot .ph img { position: absolute; top: 0; left: 0; width: 100%; height: auto; display: block; }
+@media (max-width: 860px) { .dupla .grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; } }
+/* pandora */
+.pandora-sec .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: center; }
+.pandora-sec .poses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.pandora-sec .poses img { width: 100%; height: auto; display: block; border-radius: 20px; box-shadow: 0 16px 34px -14px rgba(60,40,10,.4); }
+@media (max-width: 760px) { .pandora-sec .wrap { grid-template-columns: 1fr; } }
+/* módulos */
+.mods { background: #F3E8D3; }
+.mods .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.mod { background: #fff; border-radius: 20px; padding: 16px; display: flex; gap: 12px; align-items: flex-start; }
+.mod svg { width: 52px; height: 52px; flex: none; } .mod b { display: block; color: var(--verde-esc); font-size: 1.05rem; } .mod span { font-size: .92rem; color: var(--tinta2); line-height: 1.4; display: block; }
+/* para quem */
+.quem .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.quem ul { list-style: none; padding: 0; margin: 0; } .quem li { padding: 12px 0 12px 40px; border-bottom: 1px solid var(--linha); position: relative; }
+.quem li::before { content: ''; position: absolute; left: 0; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: #DCEBE2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%23315D49' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+.quem .nao li::before { background: #F6DEDA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23A83F3F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+@media (max-width: 760px) { .quem .grid { grid-template-columns: 1fr; } }
+/* materiais */
+.mat .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.mat img { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: 0 10px 26px rgba(60, 45, 20, .16); background: #fff; transform: rotate(-1deg); }
+.mat figure:nth-child(2) img { transform: rotate(1.2deg); }
+.mat figcaption { font-weight: 800; margin-top: 12px; text-align: center; }
+@media (max-width: 760px) { .mat .grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; } }
+/* privacidade */
+.priv { background: #E8F1EC; }
+.priv .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.priv .grid div { background: #fff; border-radius: 18px; padding: 18px; }
+.priv b { display: block; color: var(--verde-esc); font-size: 1.05rem; margin-bottom: 4px; }
+/* oferta */
+.oferta .card { max-width: 640px; margin: 0 auto; background: #fff; border-radius: 30px; padding: 34px; box-shadow: 0 30px 70px rgba(60, 45, 20, .16); border: 3px solid var(--dourado); text-align: center; }
+.oferta .preco { font-family: 'Fraunces', serif; font-size: 4rem; font-weight: 800; color: var(--verde-esc); line-height: 1; margin: 10px 0 4px; }
+.oferta .preco small { font-size: 1.4rem; vertical-align: super; }
+.oferta ul { text-align: left; list-style: none; padding: 0; margin: 22px 0; } .oferta li { padding: 9px 0 9px 34px; border-bottom: 1px solid var(--linha); position: relative; }
+.oferta li::before { content: '✓'; position: absolute; left: 6px; color: var(--verde); font-weight: 900; }
+/* faq */
+details { background: #fff; border-radius: 16px; margin-bottom: 10px; border: 1px solid var(--linha); }
+summary { cursor: pointer; padding: 16px 18px; font-weight: 850; min-height: 56px; list-style: none; display: flex; justify-content: space-between; gap: 10px; align-items: center; color: var(--verde-esc); }
+summary::after { content: '+'; font-size: 1.4rem; } details[open] summary::after { content: '–'; }
+details p { padding: 0 18px 16px; margin: 0; }
+footer { background: var(--verde-esc); color: #D6E5DB; padding: 40px 0 120px; font-size: .92rem; } footer a { color: #F4DE9C; } footer h3 { color: #fff; font-size: 1.05rem; }
+footer .grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 26px; } @media (max-width: 760px) { footer .grid { grid-template-columns: 1fr; } }
+.fixo { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255, 251, 243, .97); border-top: 1px solid var(--linha); padding: 10px 16px; display: flex; align-items: center; justify-content: center; gap: 14px; z-index: 10; transform: translateY(110%); transition: transform .3s; }
+.fixo.on { transform: none; } .fixo .btn { min-height: 52px; padding: 10px 20px; font-size: 1rem; } .fixo b { font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--verde-esc); }
+@media (max-width: 480px) { .fixo span.t { display: none; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2313252699427731');fbq('track','PageView');
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#topo"><span class="ic" id="logo-pd" aria-hidden="true"></span><span><b>Mundo Conecta</b><small>Natal do Meu Jeito</small></span></a>
+  <nav aria-label="Seções"><a href="#demo">Como funciona</a><a href="#modulos">O que vem</a><a href="#oferta">Preço</a><a href="#faq">Dúvidas</a></nav>
+</header>
+<main id="topo">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Para pais e mães · Edição Natal 2026</span>
+      <h1>Um Natal mais <em>previsível</em> para o seu filho. E mais leve para você.</h1>
+      <p class="lead">Para a criança que pergunta “quanto falta?” o tempo todo, se desorganiza quando o plano muda ou não consegue dizer o que precisa no meio da festa. Um app com a Pandora, mais um kit para imprimir, prontos para a ceia, as visitas e os presentes.</p>
+      <a class="btn" href="#oferta" data-cta="1">Quero preparar o nosso Natal</a>
+      <p class="nota-cta">Pagamento único de R$ 29,90 · sem assinatura</p>
+      <div class="selos"><span>Funciona no celular, tablet e computador</span><span>Sem anúncios</span><span>Nenhum dado da criança</span></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="foto"><img src="img/p3d-ola.webp" alt="" width="720" height="900" fetchpriority="high"></div>
+      <div class="phone"><img src="img/timer-passeio-meio.webp" alt="" width="390" height="844"></div>
+    </div>
+  </div>
+</section>
+
+<section class="dores" aria-labelledby="t-dores">
+  <div class="wrap">
+    <span class="eyebrow">Você conhece esses momentos</span>
+    <h2 id="t-dores">O Natal é lindo. E também é barulho, espera e mudança de plano.</h2>
+    <div class="dgrid">
+      <div class="dor"><b>“Quanto tempo falta?”</b><p>A pergunta se repete do almoço até a meia-noite. Explicar com palavras não resolve.</p><span>Com a Pandora: ele <strong>vê</strong> o tempo passar no timer visual.</span></div>
+      <div class="dor"><b>O plano mudou</b><p>A visita atrasou, a ceia mudou de casa, o presente vem depois. E a noite desanda.</p><span>Com a Pandora: o quadro <strong>Agora e Depois</strong> mostra o novo plano em dois cartões.</span></div>
+      <div class="dor"><b>No meio da festa</b><p>Está alto demais, ele quer uma pausa, quer água, quer ir embora, e não consegue dizer.</p><span>Com a Pandora: <strong>30 cartões</strong> para apontar, em tela cheia.</span></div>
+    </div>
+    <p class="dnota">Feito para famílias de crianças que se beneficiam de previsibilidade e apoio visual, com ou sem diagnóstico. É material de apoio familiar, não é tratamento.</p>
+  </div>
+</section>
+
+<section class="demo" id="demo" aria-labelledby="t-demo">
+  <div class="wrap grid">
+    <div>
+      <div class="palco" id="demo-palco"><span class="num" id="demo-num" aria-hidden="true">00:20</span></div>
+      <div class="barra" role="progressbar" aria-label="Tempo da demonstração" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="demo-barra"><i id="demo-enche"></i></div>
+      <div class="ctrl"><button id="demo-play">Começar demonstração</button><button data-cena="gift" aria-pressed="true">Presente</button><button data-cena="tree" aria-pressed="false">Árvore</button><button data-cena="walk" aria-pressed="false">Passeio</button></div>
+    </div>
+    <div>
+      <span class="eyebrow">Experimente aqui</span>
+      <h2 id="t-demo">"Quanto tempo falta?" A Pandora mostra.</h2>
+      <p>A Hora da Pandora transforma a espera em algo que dá para ver: o presente se abre aos poucos, a árvore ganha enfeites ou a Pandora caminha até a estrela. Essa é a mesma cena do aplicativo, numa demonstração de 20 segundos.</p>
+      <ul><li>De 10 segundos a 10 minutos, com ou sem números.</li><li>Pausar, continuar e parar a qualquer momento.</li><li>Sem alarme no final e com opção de cena parada.</li><li>O tempo continua certo mesmo se o celular bloquear.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="video-real" aria-labelledby="t-video">
+  <div class="wrap">
+    <div class="vframe"><video id="video-app" src="video/demo-app.mp4" poster="video/demo-app-poster.jpg" muted playsinline loop controls preload="metadata" width="540" height="960" aria-describedby="video-desc"></video></div>
+    <div>
+      <span class="eyebrow">Gravação real do aplicativo</span>
+      <h2 id="t-video">Veja como é usar, em 19 segundos.</h2>
+      <p id="video-desc">Esta é a tela do próprio aplicativo, num celular: a Hora da Pandora contando o tempo, um cartão de "Quero uma pausa" em tamanho grande, o "Agora e depois" quando o plano muda e a árvore sendo enfeitada. O vídeo não tem som.</p>
+      <a class="btn" href="#oferta" data-cta="video">Quero o Natal do Meu Jeito</a>
+    </div>
+  </div>
+</section>
+
+<section class="dupla" aria-labelledby="t-dupla">
+  <div class="wrap">
+    <span class="eyebrow">O que a família mais usa</span>
+    <h2 id="t-dupla">Ver o tempo, saber o que vem depois, conseguir pedir.</h2>
+    <p style="max-width:60ch">Três ferramentas simples para os momentos que costumam pesar: esperar, mudar de plano e dizer o que precisa.</p>
+    <div class="grid">
+      <div class="shot"><div class="ph"><div><img src="img/agora-depois.webp" alt="Tela Agora e depois: agora abrir presentes, depois descansar" loading="lazy" width="390" height="844"></div></div><h3>Agora e depois</h3><p>Dois cartões grandes: o que está acontecendo e o que vem a seguir. Se o plano mudar, um toque em "O plano mudou".</p></div>
+      <div class="shot"><div class="ph"><div><img src="img/cartao-grande.webp" alt="Cartão Quero ir ao banheiro mostrado em tela cheia" loading="lazy" width="390" height="844"></div></div><h3>30 cartões para dizer</h3><p>Sim, não, ajuda, pausa, água, banheiro, "está muito alto", "quero só observar". Um toque mostra o cartão grande.</p></div>
+      <div class="shot"><div class="ph"><div><img src="img/rotina-editada.webp" alt="Rotina da ceia em casa com passos editáveis" loading="lazy" width="390" height="844"></div></div><h3>Rotinas prontas e editáveis</h3><p>Ceia em casa, visita, dia de Natal e plano mudou. Troque a ordem, tire ou acrescente passos e imprima.</p></div>
+    </div>
+    <p style="text-align:center;margin-top:34px"><a class="btn" href="#oferta" data-cta="2">Quero usar neste Natal</a></p>
+  </div>
+</section>
+
+<section class="pandora-sec" aria-labelledby="t-pd">
+  <div class="wrap">
+    <div class="poses" aria-hidden="true"><img src="img/p3d-caminho-estrela.webp" alt="" width="480" height="600" loading="lazy"><img src="img/p3d-presente.webp" alt="" width="480" height="600" loading="lazy"><img src="img/p3d-cantinho.webp" alt="" width="480" height="600" loading="lazy"><img src="img/p3d-arvore.webp" alt="" width="480" height="600" loading="lazy"></div>
+    <div>
+      <span class="eyebrow">Conheça a Pandora</span>
+      <h2 id="t-pd">Uma husky calma que acompanha a criança sem pressa.</h2>
+      <p>A Pandora tem pelagem cinza e branca, olhos azuis e um cachecol de tricô. Ela aparece nas histórias, no timer, nas brincadeiras e nos materiais impressos, sempre a mesma, para a criança reconhecer e se sentir em casa.</p>
+      <p>Ela não dá ordens, não conta pontos e não cobra nada. Mostra que dá para participar, observar ou fazer uma pausa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="mods" id="modulos" aria-labelledby="t-mods">
+  <div class="wrap">
+    <span class="eyebrow">Tudo o que vem no Natal do Meu Jeito</span>
+    <h2 id="t-mods">10 partes, todas prontas para usar.</h2>
+    <div class="grid" id="mods-grid"></div>
+  </div>
+</section>
+
+<section class="quem" aria-labelledby="t-quem">
+  <div class="wrap">
+    <span class="eyebrow">Para quem é</span>
+    <h2 id="t-quem">Para famílias que querem um Natal com menos correria e mais escolha.</h2>
+    <div class="grid">
+      <div><h3>Pode ajudar quando a criança</h3><ul><li>gosta de saber o que vai acontecer e quanto falta</li><li>se cansa com barulho, luz ou muita gente</li><li>prefere mostrar a falar em alguns momentos</li><li>fica mais à vontade observando antes de participar</li><li>tem dificuldade quando o plano muda de última hora</li></ul></div>
+      <div class="nao"><h3>O que o Mundo Conecta não é</h3><ul><li>Não é tratamento nem terapia, e não faz diagnóstico</li><li>Não substitui a forma de comunicação que a criança já usa</li><li>Não garante comportamento nem resultado</li><li>Não tem pontos, ranking ou recompensas para prender a atenção</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="mat" aria-labelledby="t-mat">
+  <div class="wrap">
+    <span class="eyebrow">Para levar no bolso</span>
+    <h2 id="t-mat">Materiais em A4 para imprimir em casa.</h2>
+    <p style="max-width:62ch">Os 30 cartões da Pandora de Bolso, as 4 rotinas, o quadro Agora e Depois, o guia da ceia e 6 atividades sem tela. Ficam legíveis em cores ou em preto e branco.</p>
+    <div class="grid">
+      <figure><img src="img/mat1.webp" alt="Folha A4 com 12 cartões de comunicação para recortar" width="827" height="1170"><figcaption>Pandora de Bolso (30 cartões)</figcaption></figure>
+      <figure><img src="img/mat2.webp" alt="Folha A4 da rotina Ceia em casa com quadradinhos para marcar" width="827" height="1170"><figcaption>Rotinas para marcar</figcaption></figure>
+      <figure><img src="img/mat3.webp" alt="Folha A4 do guia da ceia: antes, durante e depois" width="827" height="1170"><figcaption>Guia da ceia para a família</figcaption></figure>
+    </div>
+    <p style="text-align:center;margin-top:30px"><a class="btn" href="#oferta" data-cta="3">Quero o app e os materiais</a></p>
+  </div>
+</section>
+
+<section class="priv" aria-labelledby="t-priv">
+  <div class="wrap">
+    <span class="eyebrow">Privacidade da criança</span>
+    <h2 id="t-priv">Feito para não saber nada sobre o seu filho.</h2>
+    <div class="grid">
+      <div><b>Sem cadastro da criança</b>Não pedimos nome, foto, idade, diagnóstico ou voz.</div>
+      <div><b>Nada é gravado</b>Os cartões tocados, as escolhas e o uso do timer não são registrados em lugar nenhum.</div>
+      <div><b>Sem anúncios dentro</b>O aplicativo não tem propaganda, chat nem ferramentas de rastreamento.</div>
+      <div><b>Funciona no aparelho</b>Depois de aberto, o app roda no próprio celular ou tablet. Ajustes ficam ali e podem ser apagados.</div>
+    </div>
+  </div>
+</section>
+
+<section class="oferta" id="oferta" aria-labelledby="t-oferta">
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Edição Natal 2026</span>
+      <h2 id="t-oferta">Mundo Conecta · Natal do Meu Jeito</h2>
+      <p class="preco"><small>R$</small>29,90</p>
+      <p>pagamento único, para a família toda · sem assinatura</p>
+      <ul>
+        <li>Aplicativo completo com os 10 módulos</li>
+        <li>6 histórias ilustradas com narração opcional</li>
+        <li>Hora da Pandora com 3 cenários</li>
+        <li>30 cartões, 4 rotinas e o quadro Agora e Depois</li>
+        <li>Kit A4 em PDF para imprimir</li>
+        <li>Acesso a esta edição para usar quantas vezes quiser</li>
+      </ul>
+      <a class="btn" href="#checkout-pendente" data-cta="4" data-checkout aria-describedby="nota-checkout">Comprar com Pix ou cartão</a>
+      <p class="nota-cta" id="nota-checkout">Compra segura pela Cakto, feita por um adulto. <b>Garantia de 7 dias</b>: se não for para a sua família, peça o reembolso pela própria Cakto e receba o valor de volta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="t-faq">
+  <div class="wrap" style="max-width:820px">
+    <h2 id="t-faq">Dúvidas frequentes</h2>
+    <details><summary>Como recebo o acesso?</summary><p>Assim que o pagamento é aprovado, chega no seu e-mail o link do aplicativo com o seu código de acesso. Os PDFs para imprimir ficam dentro do app, no Espaço da família. Pix ainda não pago não libera o acesso.</p></details>
+    <details><summary>É um tratamento ou terapia?</summary><p>Não. É um material educativo e de apoio para a família viver o Natal com mais previsibilidade e escolha. Não faz diagnóstico e não substitui profissionais.</p></details>
+    <details><summary>Preciso de internet?</summary><p>Para abrir pela primeira vez, sim. Depois, o aplicativo foi feito para continuar funcionando no aparelho, inclusive na casa de parentes. Os PDFs podem ser impressos antes.</p></details>
+    <details><summary>Em quais aparelhos funciona?</summary><p>Em navegadores atuais de celular (Android e iPhone), tablet e computador. Não precisa instalar nada da loja de aplicativos.</p></details>
+    <details><summary>A criança precisa saber ler?</summary><p>Não. Todas as telas da criança usam figuras grandes, e a voz pode ler os textos e cartões se você ligar.</p></details>
+    <details><summary>É assinatura? Vou ser cobrado de novo?</summary><p>Não. É um pagamento único de R$ 29,90 por esta edição de Natal.</p></details>
+    <details><summary>E se não for para a nossa família?</summary><p>Você tem 7 dias de garantia. Peça o reembolso pela própria Cakto e receba o valor de volta. Para qualquer dúvida, responda o e-mail da compra.</p></details>
+    <details><summary>Vocês coletam dados do meu filho?</summary><p>Não. O aplicativo não pede dados da criança e não registra o que ela faz. Os dados do comprador (adulto) são usados apenas para a compra e o acesso.</p></details>
+    <p style="text-align:center;margin-top:30px"><a class="btn" href="#oferta" data-cta="5">Garantir o Natal do Meu Jeito</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap grid">
+    <div><h3>Mundo Conecta · Natal do Meu Jeito</h3><p>Material educativo e de apoio familiar. Não é tratamento, não faz diagnóstico e não substitui acompanhamento profissional. </p></div>
+    <div><h3>Informações</h3><p><a href="#faq">Dúvidas frequentes</a><br><a href="privacidade.html">Política de privacidade</a><br><a href="termos.html">Termos de uso</a></p></div>
+    <div><h3>Suporte</h3><p>Responda o e-mail que você recebeu com a compra. Reembolso em até 7 dias pela própria Cakto.</p></div>
+  </div>
+</footer>
+<div class="fixo" id="fixo" aria-hidden="true"><span class="t"><b>R$ 29,90</b> · pagamento único</span><a class="btn" href="#oferta" tabindex="-1">Quero o meu</a></div>
+<script type="module">
+import { pandora } from './js/pandora.js';
+import { icon } from './js/icons.js';
+import { timerScene, updateTimerScene } from './js/scenes.js';
+document.getElementById('logo-pd').innerHTML = pandora({ pose: 'bust', expr: 'happy', label: '' });
+const MODS = [['historia', 'Histórias', '6 histórias ilustradas, com escolhas sem certo ou errado.'], ['esperar', 'Hora da Pandora', 'Timer visual de 10 s a 10 min com 3 cenários.'], ['depois', 'Agora e depois', 'O que é agora, o que vem depois e "o plano mudou".'], ['ajuda', 'Quero dizer', '30 cartões em 6 grupos, com voz opcional.'], ['mesa', 'Minha rotina', '4 rotinas prontas para editar e imprimir.'], ['arvore', 'Minha árvore', 'Enfeitar com toque ou teclado, sem arrastar.'], ['brincar', 'Brincadeiras', 'Memória, o que combina e cores e formas.'], ['lua', 'Cantinho tranquilo', 'Lugar calmo, com sons suaves só se quiser.'], ['cartinha', 'Minha cartinha', 'Escolher desejos e palavras e imprimir.'], ['familia', 'Espaço da família', 'Guia da ceia, ajustes e kit para imprimir.']];
+document.getElementById('mods-grid').innerHTML = MODS.map(([ic, t, d]) => `<div class="mod">${icon(ic)}<div><b>${t}</b><span>${d}</span></div></div>`).join('');
+// demonstração real do timer (20 s)
+const palco = document.getElementById('demo-palco'); let cena = 'gift', dur = 20000, acc = 0, start = 0, run = false;
+const put = () => { palco.querySelector('svg')?.remove(); palco.insertAdjacentHTML('afterbegin', timerScene(cena)); draw(); };
+const left = () => Math.max(0, dur - (acc + (run ? Date.now() - start : 0)));
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw() { const ms = left(), f = 1 - ms / dur; if (run && ms <= 0) { run = false; acc = dur; btn.textContent = 'Ver de novo'; } updateTimerScene(palco.querySelector('svg'), reduz ? Math.floor(f * 10) / 10 : f); document.getElementById('demo-num').textContent = '00:' + String(Math.ceil(ms / 1000)).padStart(2, '0'); document.getElementById('demo-enche').style.width = f * 100 + '%'; document.getElementById('demo-barra').setAttribute('aria-valuenow', Math.round(f * 100)); }
+const btn = document.getElementById('demo-play');
+btn.onclick = () => { if (run) { acc += Date.now() - start; run = false; btn.textContent = 'Continuar'; } else { if (left() <= 0) acc = 0; start = Date.now(); run = true; btn.textContent = 'Pausar'; } };
+document.querySelectorAll('[data-cena]').forEach(b => b.onclick = () => { cena = b.dataset.cena; document.querySelectorAll('[data-cena]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); put(); });
+put(); setInterval(draw, 100);
+// barra fixa aparece depois do topo
+const fixo = document.getElementById('fixo'); addEventListener('scroll', () => fixo.classList.toggle('on', scrollY > 700 && scrollY < document.body.scrollHeight - innerHeight - 900), { passive: true });
+// checkout ainda não conectado: não finge compra
+const CHECKOUT = 'https://pay.cakto.com.br/don9sta_1452290'; // checkout Cakto (oferta don9sta)
+document.querySelectorAll('[data-checkout]').forEach(a => { if (CHECKOUT) { a.href = CHECKOUT; a.addEventListener('click', () => { try { fbq('track', 'InitiateCheckout', { value: 29.9, currency: 'BRL', content_name: 'Natal do Meu Jeito' }); } catch (x) {} }); } else a.addEventListener('click', e => { e.preventDefault(); const n = document.getElementById('nota-checkout'); n.setAttribute('role', 'status'); n.textContent = 'Prévia: o checkout ainda não foi conectado. Nenhuma cobrança é feita aqui.'; }); });
+</script>
+<script>(function(){var v=document.getElementById('video-app');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var p=v.play();p&&p.catch(function(){});}else v.pause();});},{threshold:.5}).observe(v);})();</script>
+<script>(function(){var o=document.getElementById('oferta');if(!o||!('IntersectionObserver' in window))return;var d=false;var io=new IntersectionObserver(function(e){if(!d&&e.some(function(x){return x.isIntersecting})){d=true;try{fbq('track','ViewContent',{value:29.9,currency:'BRL',content_name:'Natal do Meu Jeito'})}catch(x){}io.disconnect()}});io.observe(o);})();</script>
+</body>
+</html>

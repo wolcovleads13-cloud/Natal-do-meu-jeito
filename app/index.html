@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mundo Conecta · Natal do Meu Jeito</title>
+<meta name="claude:search" content="Aplicativo infantil de Natal com a Pandora, uma husky cinza e branca de olhos azuis. Tem histórias ilustradas, timer visual, quadro agora e depois, cartões de comunicação, rotinas, árvore para enfeitar, brincadeiras, cantinho tranquilo, cartinha e área da família.">
+<meta name="description" content="Histórias, Hora da Pandora, cartões, rotinas e brincadeiras para viver o Natal do seu jeito.">
+<meta name="theme-color" content="#FFFBF3">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="sr" href="#app">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="#/inicio"><span id="marca-ic" aria-hidden="true" style="width:42px;height:42px;display:block"></span><span><b>Mundo Conecta</b><small>Natal do Meu Jeito</small></span></a>
+  <span class="espaco"></span>
+  <button class="btn-ic" id="voz" data-voz-toggle aria-pressed="false"><span class="ic" aria-hidden="true" style="width:26px;height:26px"></span><span class="lbl sr">Voz desligada</span></button>
+  <a class="btn-ic" id="adulto" href="#/familia" aria-label="Área do adulto"></a>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="atalhos" aria-label="Atalhos sempre disponíveis">
+  <a href="#/inicio" data-ic="inicio">Início</a>
+  <a href="#/dizer" data-ic="ajuda">Quero dizer</a>
+  <a href="#/tempo" data-ic="esperar">Meu tempo</a>
+  <a href="#/cantinho" class="pausa" data-ic="pausa">Pausa</a>
+</nav>
+<div id="aviso" class="sr" role="status" aria-live="polite"></div>
+<div id="imprimir" aria-hidden="true"></div>
+<noscript><p style="padding:20px">O Mundo Conecta precisa de JavaScript ligado para funcionar.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
